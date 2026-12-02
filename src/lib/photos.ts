@@ -70,7 +70,6 @@ export const PHOTOS = {
 
   // History page honors graphics
   honors: [
-    { src: '/images/siac-portfolio.png', label: 'SIAC Championships' },
     { src: '/images/bcn-poll-champions.jpg', label: 'Black College Nines Poll' },
     { src: '/images/den-of-honor-logo.jpg', label: 'Den of Honor' },
     { src: '/images/morehouse-baseball-athletics.jpg', label: 'Maroon Tigers Baseball' },
