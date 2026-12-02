@@ -67,6 +67,7 @@ export const FUNDRAISER_ROSTER: RosterPlayer[] = [
   { name: "Mason Sly", number: "", position: "LHP", year: "So.", photo: "https://morehouseathletics.com/images/2026/1/26/Sly__J7V7C.JPG?width=400&quality=90" },
   { name: "Max Williams", number: "", position: "2B", year: "Fr.", photo: "" },
   { name: "Moises Davison", number: "", position: "RHP", year: "Fr.", photo: "/images/players/moises-davison.jpg" },
+  { name: "Myles Gordon", number: "", position: "", year: "", photo: "" },
   { name: "Myles Tucker", number: "", position: "OF", year: "Sr.", photo: "https://morehouseathletics.com/images/2026/1/26/Tucker__QCj3k.JPG?width=400&quality=90" },
   { name: "Noah Nelson", number: "", position: "3B", year: "Fr.", photo: "/images/players/noah-nelson.jpg" },
   { name: "Oscar Eanes", number: "", position: "1B", year: "So.", photo: "https://morehouseathletics.com/images/2026/1/26/Eanes__oC533.JPG?width=400&quality=90" },
