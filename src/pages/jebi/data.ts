@@ -6,7 +6,7 @@
 // link, per the JEBI wireframe. No page code needs editing.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { jebiPath, mthcPath } from '../../lib/siteMode';
+import { jebiPath } from '../../lib/siteMode';
 
 export const JEBI = {
   name: 'Jay Edwards Baseball Invitational',
@@ -22,7 +22,7 @@ export const JEBI = {
 
   // Pending — fill in when approved
   ticketsUrl: null as string | null, // approved third-party checkout
-  donateUrl: mthcPath('/donate') as string | null, // MTHC donate page
+  donateUrl: 'https://square.link/u/0MepF8DO' as string | null, // JEBI's own Square page (MTHC's /donate uses a separate link)
   shopUrl: null as string | null, // e.g. 3RTY4.com storefront once confirmed
   watchUrl: null as string | null, // event-level stream
   liveStatsUrl: null as string | null, // event-level live stats

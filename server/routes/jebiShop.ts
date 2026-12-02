@@ -35,7 +35,7 @@ import {
  */
 const router = Router();
 
-export const PAY_URL = process.env.JEBI_PAY_URL || 'https://square.link/u/JsvQI9hw';
+export const PAY_URL = process.env.JEBI_PAY_URL || 'https://square.link/u/0MepF8DO';
 const MAX_PER_ORDER = 10;
 
 
