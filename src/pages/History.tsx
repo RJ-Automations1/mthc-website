@@ -1,48 +1,15 @@
-import { useEffect, useState } from 'react';
-import { Trophy, Award, Star } from 'lucide-react';
+import { useState } from 'react';
+import { Star } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { PHOTOS } from '../lib/photos';
 
-interface Coach {
-  id: number;
-  name: string;
-  title: string;
-  bio: string;
-  imageUrl: string | null;
-  yearsActive: string;
-  current: boolean;
-}
-
-interface HistoryAward {
-  id: number;
-  title: string;
-  year: string;
-  category: string;
-  description: string;
-}
+const COACHES = [
+  { name: 'Antonio Grissom', title: 'Head Coach' },
+  { name: 'Ron Smith', title: 'Assistant Coach' },
+];
 
 export default function History() {
-  const [coaches, setCoaches] = useState<Coach[]>([]);
-  const [awards, setAwards] = useState<HistoryAward[]>([]);
-  const [championships, setChampionships] = useState<HistoryAward[]>([]);
-  const [activeTab, setActiveTab] = useState<'overview' | 'coaches' | 'awards' | 'championships'>('overview');
-
-  useEffect(() => {
-    fetch('/api/history/coaches')
-      .then(res => res.json())
-      .then(data => setCoaches(data))
-      .catch(console.error);
-
-    fetch('/api/history/awards')
-      .then(res => res.json())
-      .then(data => setAwards(data))
-      .catch(console.error);
-
-    fetch('/api/history/championships')
-      .then(res => res.json())
-      .then(data => setChampionships(data))
-      .catch(console.error);
-  }, []);
+  const [activeTab, setActiveTab] = useState<'overview' | 'coaches'>('overview');
 
   return (
     <div>
@@ -60,8 +27,6 @@ export default function History() {
             {[
               { id: 'overview', label: 'Overview' },
               { id: 'coaches', label: 'Coaches' },
-              { id: 'awards', label: 'Awards' },
-              { id: 'championships', label: 'SIAC Championships' },
             ].map(tab => (
               <button
                 key={tab.id}
@@ -132,12 +97,6 @@ export default function History() {
                 and individual awards that highlight the talent developed within the program.
               </p>
               <p>
-                After a brief hiatus, the baseball program was revived in 2017, marking a new
-                era for Morehouse Baseball. Since the revival, the team has quickly returned
-                to prominence, capturing SIAC championships and making historic appearances
-                in NCAA postseason play.
-              </p>
-              <p>
                 The Maroon Tiger Homerun Club was established to ensure the continued growth
                 and success of the program, providing the resources and support needed to
                 compete at the highest level of NCAA Division II baseball.
@@ -145,7 +104,7 @@ export default function History() {
             </div>
 
             {/* Honors & recognition graphics */}
-            <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4">
               {PHOTOS.honors.map((g) => (
                 <div key={g.label} className="card group">
                   <div className="aspect-square overflow-hidden bg-gray-100">
@@ -165,9 +124,6 @@ export default function History() {
                   { year: '1890', event: 'Morehouse baseball program established' },
                   { year: '1913', event: 'SIAC founded at Morehouse College on December 30' },
                   { year: '1991', event: 'Baseball reestablished after a 10-year absence, led by students including MTHC founders' },
-                  { year: '2017', event: 'Baseball program revived after hiatus' },
-                  { year: '2019', event: 'SIAC Conference Championship' },
-                  { year: '2024', event: 'SIAC Conference Championship & NCAA D2 Tournament appearance' },
                   { year: '2026', event: '25-21 season and a historic SIAC Tournament run' },
                 ].map((item) => (
                   <li key={item.year} className="pl-8 relative">
@@ -185,89 +141,16 @@ export default function History() {
         {activeTab === 'coaches' && (
           <div>
             <h2 className="section-heading">Coaching Staff</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {coaches.length > 0 ? (
-                coaches.map(coach => (
-                  <div key={coach.id} className="card p-6">
-                    <div className="w-24 h-24 bg-maroon/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                      {coach.imageUrl ? (
-                        <img src={coach.imageUrl} alt={coach.name} className="w-24 h-24 rounded-full object-cover" />
-                      ) : (
-                        <Star className="w-10 h-10 text-maroon" />
-                      )}
-                    </div>
-                    <h3 className="font-heading font-bold text-lg text-center text-maroon">{coach.name}</h3>
-                    <p className="text-center text-gray-600 font-medium">{coach.title}</p>
-                    <p className="text-center text-gray-500 text-sm mt-1">{coach.yearsActive}</p>
-                    {coach.bio && <p className="text-gray-600 text-sm mt-3 text-center">{coach.bio}</p>}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl">
+              {COACHES.map(coach => (
+                <div key={coach.name} className="card p-6">
+                  <div className="w-24 h-24 bg-maroon/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Star className="w-10 h-10 text-maroon" />
                   </div>
-                ))
-              ) : (
-                <div className="col-span-full text-center text-gray-500 py-12">
-                  <Star className="w-12 h-12 text-maroon/30 mx-auto mb-4" />
-                  <p>Coaching staff information coming soon.</p>
+                  <h3 className="font-heading font-bold text-lg text-center text-maroon">{coach.name}</h3>
+                  <p className="text-center text-gray-600 font-medium">{coach.title}</p>
                 </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* Awards Tab */}
-        {activeTab === 'awards' && (
-          <div>
-            <h2 className="section-heading">Awards & Honors</h2>
-            <div className="space-y-4">
-              {awards.length > 0 ? (
-                awards.map(award => (
-                  <div key={award.id} className="card p-6 flex items-start space-x-4">
-                    <div className="flex-shrink-0">
-                      <div className="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center">
-                        <Award className="w-6 h-6 text-gold-dark" />
-                      </div>
-                    </div>
-                    <div>
-                      <div className="flex items-center space-x-3">
-                        <h3 className="font-heading font-bold text-lg text-maroon">{award.title}</h3>
-                        <span className="text-sm bg-maroon/10 text-maroon px-2 py-0.5 rounded">{award.year}</span>
-                      </div>
-                      {award.description && <p className="text-gray-600 mt-1">{award.description}</p>}
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <div className="text-center text-gray-500 py-12">
-                  <Award className="w-12 h-12 text-maroon/30 mx-auto mb-4" />
-                  <p>Awards information coming soon.</p>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* Championships Tab */}
-        {activeTab === 'championships' && (
-          <div>
-            <h2 className="section-heading">SIAC Championships</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {championships.length > 0 ? (
-                championships.map(champ => (
-                  <div key={champ.id} className="card p-6 border-l-4 border-l-gold">
-                    <div className="flex items-center space-x-3 mb-2">
-                      <Trophy className="w-8 h-8 text-gold" />
-                      <div>
-                        <h3 className="font-heading font-bold text-xl text-maroon">{champ.year}</h3>
-                        <p className="text-gray-600 font-medium">{champ.title}</p>
-                      </div>
-                    </div>
-                    {champ.description && <p className="text-gray-600 mt-2">{champ.description}</p>}
-                  </div>
-                ))
-              ) : (
-                <div className="col-span-full text-center text-gray-500 py-12">
-                  <Trophy className="w-12 h-12 text-gold/30 mx-auto mb-4" />
-                  <p>Championship history coming soon.</p>
-                </div>
-              )}
+              ))}
             </div>
           </div>
         )}
