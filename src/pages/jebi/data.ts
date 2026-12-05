@@ -63,6 +63,9 @@ export const CONTACTS = {
 
 export const jebiShopPath = jebiPath('/shop');
 
+/** The Support page, optionally with a topic preselected (general, sponsorship, media, tickets, teams, shop). */
+export const supportPath = (topic?: string) => jebiPath('/support') + (topic ? `?topic=${topic}` : '');
+
 export const JEBI_NAV = [
   { name: 'Home', href: jebiPath(), desc: 'Event overview' },
   { name: 'About', href: jebiPath('/about'), desc: 'Mission & the Jay Edwards story' },
@@ -72,7 +75,7 @@ export const JEBI_NAV = [
   { name: 'Partnerships', href: jebiPath('/partnerships'), desc: 'Sponsor or donate' },
   { name: 'Media', href: jebiPath('/media'), desc: 'News, credentials & press kit' },
   { name: 'Shop', href: jebiPath('/shop'), desc: 'Official event collection' },
-  { name: 'Contact', href: jebiPath('/contact'), desc: 'Reach the right team' },
+  { name: 'Support', href: jebiPath('/support'), desc: 'Send us a message' },
 ];
 
 // ── Teams ────────────────────────────────────────────────────────────────────

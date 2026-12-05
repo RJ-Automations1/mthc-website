@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Ticket, CalendarRange, Mail } from 'lucide-react';
-import { JEBI, CONTACTS } from './data';
+import { Ticket, CalendarRange, MessageSquare } from 'lucide-react';
+import { JEBI, supportPath } from './data';
 import { JebiHero, MaybeLink, SectionHeader } from './components';
 import { PHOTOS } from '../../lib/photos';
 import usePageTitle from './usePageTitle';
@@ -37,7 +37,7 @@ export default function JebiTickets() {
           <div role="status" className="mb-10 rounded-2xl bg-gold/15 ring-1 ring-gold/40 px-5 py-4 text-ink">
             <strong className="font-semibold">Tickets on sale soon.</strong> Pricing and checkout are being finalized —
             check back here or{' '}
-            <Link to={jebiPath('/contact')} className="underline font-semibold text-jebi">
+            <Link to={jebiPath('/support')} className="underline font-semibold text-jebi">
               contact us
             </Link>{' '}
             for group inquiries.
@@ -73,12 +73,9 @@ export default function JebiTickets() {
             <div className="rounded-2xl bg-jebi text-white p-6">
               <h3 className="font-display uppercase text-xl font-bold">Ticket support</h3>
               <p className="mt-2 text-sm text-white/75">Questions about tickets or groups?</p>
-              <a
-                href={`mailto:${CONTACTS.general.email}?subject=${encodeURIComponent('JEBI Tickets')}`}
-                className="mt-4 inline-flex items-center gap-2 font-semibold text-gold hover:text-gold-light"
-              >
-                <Mail className="w-4 h-4" aria-hidden="true" /> {CONTACTS.general.email}
-              </a>
+              <Link to={supportPath('tickets')} className="mt-4 inline-flex items-center gap-2 font-semibold text-gold hover:text-gold-light">
+                <MessageSquare className="w-4 h-4" aria-hidden="true" /> Send us a message
+              </Link>
             </div>
           </div>
           <dl className="lg:col-span-8 divide-y divide-gray-100">
