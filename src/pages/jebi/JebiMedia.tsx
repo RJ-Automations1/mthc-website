@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Radio, BarChart3, CalendarDays, Download, Newspaper, Camera, Megaphone, Archive, Mail, BadgeCheck } from 'lucide-react';
-import { JEBI, CONTACTS } from './data';
+import { Radio, BarChart3, CalendarDays, Download, Newspaper, Camera, Megaphone, Archive, MessageSquare, BadgeCheck } from 'lucide-react';
+import { JEBI, CONTACTS, supportPath } from './data';
 import { JebiHero, MaybeLink, PhotoGallery, SectionHeader } from './components';
 import { PHOTOS } from '../../lib/photos';
 import usePageTitle from './usePageTitle';
@@ -30,21 +30,27 @@ export default function JebiMedia() {
   const [sent, setSent] = useState(false);
   const set = (k: keyof typeof blank) => (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value });
 
-  const submit = (e: FormEvent) => {
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
+
+  // Saved to the JEBI support inbox (topic: media) — no email is opened
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    const body = [
-      'JEBI Media Credential Request',
-      '',
-      `Name: ${form.name}`,
-      `Outlet: ${form.outlet}`,
+    setError('');
+    setSending(true);
+    const message = [
+      'Media credential request',
       `Assignment: ${form.assignment}`,
-      `Email: ${form.email}`,
-      `Mobile: ${form.mobile}`,
       `Access needs: ${form.access || 'None'}`,
     ].join('\n');
-    window.location.href = `mailto:${CONTACTS.media.email}?subject=${encodeURIComponent(
-      `JEBI Credential Request — ${form.outlet}`,
-    )}&body=${encodeURIComponent(body)}`;
+    const r = await fetch('/api/jebi/support', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ topic: 'media', name: form.name, email: form.email, phone: form.mobile, org: form.outlet, message }),
+    }).catch(() => null);
+    setSending(false);
+    const d = r ? await r.json().catch(() => ({})) : {};
+    if (!r || !r.ok) return setError(d.message || 'Could not send your request. Please try again.');
     setSent(true);
   };
 
@@ -104,13 +110,9 @@ export default function JebiMedia() {
             {sent ? (
               <div role="status" className="rounded-2xl bg-jebi/5 ring-1 ring-jebi/20 p-6">
                 <BadgeCheck className="w-8 h-8 text-jebi" aria-hidden="true" />
-                <p className="mt-3 font-semibold text-ink">Your email app should now be open with your request.</p>
+                <p className="mt-3 font-semibold text-ink">Request received.</p>
                 <p className="mt-1 text-sm text-gray-600">
-                  Press send to submit it. If nothing opened, email{' '}
-                  <a className="text-jebi underline" href={`mailto:${CONTACTS.media.email}`}>
-                    {CONTACTS.media.email}
-                  </a>{' '}
-                  directly.
+                  Thank you! Perez Sports Group will review it and reply to {form.email}.
                 </p>
                 <button type="button" className="mt-4 text-sm font-semibold text-jebi hover:underline" onClick={() => { setForm(blank); setSent(false); }}>
                   Start another request
@@ -143,10 +145,10 @@ export default function JebiMedia() {
                   <textarea rows={3} className="input mt-1" value={form.access} onChange={set('access')} placeholder="Field access, broadcast position, accessibility needs…" />
                 </label>
                 <div className="sm:col-span-2 flex flex-col sm:flex-row sm:items-center gap-3">
-                  <button type="submit" className="btn-primary uppercase tracking-wider text-sm">
-                    Submit Request
+                  <button type="submit" disabled={sending} className="btn-primary uppercase tracking-wider text-sm disabled:opacity-60">
+                    {sending ? 'Sending…' : 'Submit Request'}
                   </button>
-                  <p className="text-xs text-gray-500">Opens your email app, addressed to Perez Sports Group.</p>
+                  {error && <p role="alert" className="text-sm font-semibold text-red-700">{error}</p>}
                 </div>
               </form>
             )}
@@ -157,9 +159,9 @@ export default function JebiMedia() {
             <div className="rounded-3xl bg-jebi text-white p-8">
               <span className="eyebrow text-gold">Media contact</span>
               <h3 className="mt-3 font-display uppercase text-3xl font-bold leading-none">{CONTACTS.media.name}</h3>
-              <a href={`mailto:${CONTACTS.media.email}`} className="mt-5 inline-flex items-center gap-2 font-semibold text-gold hover:text-gold-light">
-                <Mail className="w-4 h-4" aria-hidden="true" /> {CONTACTS.media.email}
-              </a>
+              <Link to={supportPath('media')} className="mt-5 inline-flex items-center gap-2 font-semibold text-gold hover:text-gold-light">
+                <MessageSquare className="w-4 h-4" aria-hidden="true" /> Send a media message
+              </Link>
             </div>
             <div className="card p-8 hover:translate-y-0">
               <h3 className="font-display uppercase text-2xl font-bold text-ink">Press kit</h3>

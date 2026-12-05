@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Mail } from 'lucide-react';
-import { CONTACTS, JEBI, JEBI_NAV } from '../pages/jebi/data';
+import { MessageSquare } from 'lucide-react';
+import { JEBI, JEBI_NAV, supportPath } from '../pages/jebi/data';
 import { MTHC_SITE_URL, PHOTOS_MTHC_LOGO } from './jebiSiteShared';
 
 /** Footer for the standalone JEBI site, with the link back to MTHC. */
@@ -37,24 +37,18 @@ export default function JebiSiteFooter() {
         <div className="md:col-span-4">
           <h4 className="text-xs font-bold uppercase tracking-[0.25em] text-gold mb-5">Contact</h4>
           <ul className="space-y-3 text-sm text-white/70">
-            <li>
-              <span className="block text-white/45 text-xs uppercase tracking-wider">Sponsorships</span>
-              <a href={`mailto:${CONTACTS.sponsorship.email}`} className="inline-flex items-center gap-2 hover:text-white">
-                <Mail className="w-4 h-4 text-gold" aria-hidden="true" /> {CONTACTS.sponsorship.email}
-              </a>
-            </li>
-            <li>
-              <span className="block text-white/45 text-xs uppercase tracking-wider">Media</span>
-              <a href={`mailto:${CONTACTS.media.email}`} className="inline-flex items-center gap-2 hover:text-white">
-                <Mail className="w-4 h-4 text-gold" aria-hidden="true" /> {CONTACTS.media.email}
-              </a>
-            </li>
-            <li>
-              <span className="block text-white/45 text-xs uppercase tracking-wider">General</span>
-              <a href={`mailto:${CONTACTS.general.email}`} className="inline-flex items-center gap-2 hover:text-white">
-                <Mail className="w-4 h-4 text-gold" aria-hidden="true" /> {CONTACTS.general.email}
-              </a>
-            </li>
+            {[
+              { label: 'Sponsorships', topic: 'sponsorship' },
+              { label: 'Media', topic: 'media' },
+              { label: 'General', topic: undefined },
+            ].map((c) => (
+              <li key={c.label}>
+                <span className="block text-white/45 text-xs uppercase tracking-wider">{c.label}</span>
+                <Link to={supportPath(c.topic)} className="inline-flex items-center gap-2 hover:text-white">
+                  <MessageSquare className="w-4 h-4 text-gold" aria-hidden="true" /> Send us a message
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

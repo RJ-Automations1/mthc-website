@@ -23,7 +23,8 @@ import JebiShop from './pages/jebi/JebiShop';
 import JebiShopInventory from './pages/jebi/JebiShopInventory';
 import JebiShopItem from './pages/jebi/JebiShopItem';
 import JebiShopOrder from './pages/jebi/JebiShopOrder';
-import JebiContact from './pages/jebi/JebiContact';
+import JebiSupport from './pages/jebi/JebiSupport';
+import JebiSupportInbox from './pages/jebi/JebiSupportInbox';
 import FundraiserJoin from './pages/fundraiser/FundraiserJoin';
 import FundraiserInvite from './pages/fundraiser/FundraiserInvite';
 import FundraiserThanks from './pages/fundraiser/FundraiserThanks';
@@ -33,7 +34,7 @@ import FundraiserPlayers from './pages/fundraiser/FundraiserPlayers';
 import FundraiserStop from './pages/fundraiser/FundraiserStop';
 import FundraiserTexts from './pages/fundraiser/FundraiserTexts';
 import { Privacy, Terms } from './pages/Legal';
-import { IS_JEBI_SITE } from './lib/siteMode';
+import { IS_JEBI_SITE, jebiPath } from './lib/siteMode';
 
 /** The nine JEBI pages, mounted under whatever base path the build uses. */
 const jebiRoutes = (
@@ -49,7 +50,10 @@ const jebiRoutes = (
     <Route path="shop/inventory" element={<JebiShopInventory />} />
     <Route path="shop/order/:ref" element={<JebiShopOrder />} />
     <Route path="shop/:itemId" element={<JebiShopItem />} />
-    <Route path="contact" element={<JebiContact />} />
+    <Route path="support" element={<JebiSupport />} />
+    <Route path="support/inbox" element={<JebiSupportInbox />} />
+    {/* Old Contact page links land on Support */}
+    <Route path="contact" element={<Navigate to={jebiPath('/support')} replace />} />
   </>
 );
 

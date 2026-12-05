@@ -1,14 +1,12 @@
 import { useState } from 'react';
-import { Check, Download, Heart, Mail, Phone, ChevronDown } from 'lucide-react';
-import { JEBI, CONTACTS, TIERS, SPONSORS, formatMoney } from './data';
+import { Check, Download, Heart, MessageSquare, Phone, ChevronDown } from 'lucide-react';
+import { JEBI, CONTACTS, supportPath, TIERS, SPONSORS, formatMoney } from './data';
 import { JebiHero, MaybeLink, SectionHeader } from './components';
 import { PHOTOS } from '../../lib/photos';
 import usePageTitle from './usePageTitle';
 
-const inquiryHref = (tier?: string) => {
-  const subject = tier ? `JEBI ${tier} Sponsorship Inquiry` : 'JEBI Sponsorship Inquiry';
-  return `mailto:${CONTACTS.sponsorship.email}?subject=${encodeURIComponent(subject)}`;
-};
+// Sponsorship inquiries go to the Support page (no email links on the JEBI site)
+const inquiryHref = (_tier?: string) => supportPath('sponsorship');
 
 // Benefits grouped for the comparison table (cumulative — each tier includes all below it)
 const COMPARE = [
@@ -164,7 +162,7 @@ export default function JebiPartnerships() {
             </li>
             <li>
               <a href={inquiryHref()} className="inline-flex items-center gap-3 hover:text-gold">
-                <Mail className="w-5 h-5 text-gold" aria-hidden="true" /> {CONTACTS.sponsorship.email}
+                <MessageSquare className="w-5 h-5 text-gold" aria-hidden="true" /> Send a sponsorship message
               </a>
             </li>
           </ul>

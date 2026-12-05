@@ -156,7 +156,7 @@ export default function JebiAbout() {
             <Link to={jebiPath('/partnerships')} className="btn-primary uppercase tracking-wider text-sm">
               Become a Partner
             </Link>
-            <Link to={jebiPath('/contact')} className="btn-secondary uppercase tracking-wider text-sm">
+            <Link to={jebiPath('/support')} className="btn-secondary uppercase tracking-wider text-sm">
               Contact Us
             </Link>
           </div>
