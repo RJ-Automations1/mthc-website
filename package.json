@@ -10,7 +10,8 @@
     "build": "vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=cjs --outdir=dist/server",
     "start": "node dist/server/index.js",
     "db:push": "drizzle-kit push:pg",
-    "db:seed": "tsx server/db/seed.ts"
+    "db:seed": "tsx server/db/seed.ts",
+    "test": "tsx --test server/jebi/vendorForm.test.ts"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.0.5",

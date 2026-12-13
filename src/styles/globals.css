@@ -68,6 +68,18 @@
   }
 }
 
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+  }
+}
+
 @layer utilities {
   .no-scrollbar {
     scrollbar-width: none;

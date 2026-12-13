@@ -25,6 +25,8 @@ import JebiShopItem from './pages/jebi/JebiShopItem';
 import JebiShopOrder from './pages/jebi/JebiShopOrder';
 import JebiSupport from './pages/jebi/JebiSupport';
 import JebiSupportInbox from './pages/jebi/JebiSupportInbox';
+import JebiVendors from './pages/jebi/JebiVendors';
+import JebiVendorPrint from './pages/jebi/JebiVendorPrint';
 import FundraiserJoin from './pages/fundraiser/FundraiserJoin';
 import FundraiserInvite from './pages/fundraiser/FundraiserInvite';
 import FundraiserThanks from './pages/fundraiser/FundraiserThanks';
@@ -44,6 +46,8 @@ const jebiRoutes = (
     <Route path="teams" element={<JebiTeams />} />
     <Route path="schedule" element={<JebiSchedule />} />
     <Route path="tickets" element={<JebiTickets />} />
+    <Route path="vendors/print" element={<JebiVendorPrint />} />
+    <Route path="vendors" element={<JebiVendors />} />
     <Route path="partnerships" element={<JebiPartnerships />} />
     <Route path="media" element={<JebiMedia />} />
     <Route path="shop" element={<JebiShop />} />

@@ -61,6 +61,7 @@ interface Inventory {
   totalCost: number;
   ordersEnabled: boolean;
   squareConnected: boolean;
+  exactCheckout?: boolean;
   orders: Order[];
   codes: AccessCode[];
 }
@@ -218,9 +219,9 @@ export default function JebiShopInventory() {
               <p className="text-sm bg-black/25 rounded-xl px-3 py-2">Ordering is off — the database isn't connected (DATABASE_URL).</p>
             )}
             <p className="text-sm bg-black/25 rounded-xl px-3 py-2">
-              {data.squareConnected
-                ? 'Square connected — buyers get exact-amount checkout and payments are confirmed automatically.'
-                : 'Square not connected — buyers use the static donation link; mark payments by hand.'}
+              {data.exactCheckout
+                ? 'JEBI Square account connected — buyers get an exact-amount checkout and payments can be confirmed here.'
+                : 'Buyers pay on the JEBI Square link. Mark those payments by hand once they appear in that account.'}
             </p>
             {data.squareConnected && (
               <button type="button" onClick={syncSquare} className="btn-gold text-sm">

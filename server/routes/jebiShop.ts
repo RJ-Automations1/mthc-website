@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import crypto from 'crypto';
 import { publicCatalog, findItem, SHOP_TIERS } from '../jebi/shopCatalog';
-import { createCheckout, isPaid, squareEnabled } from '../jebi/squareCheckout';
+import { createCheckout, isPaid, jebiSquareCheckoutEnabled, squareEnabled } from '../jebi/squareCheckout';
 import { sendOrderEmail } from '../jebi/orderEmail';
 import {
   createCode,
@@ -30,8 +30,11 @@ import {
  *   POST /api/jebi/shop/orders/:ref/status    { status } paid|fulfilled|cancelled|pending (x-admin-key)
  *
  * Access codes: JEBI_ACCESS_CODES="CODE:TIER,..." on Render. A code covers its
- * tier and every tier below it. Purchases are paid on MTHC's Square link; both
- * purchases and claims count against stock, and cancelling an order returns it.
+ * tier and every tier below it. Purchases are paid on JEBI's Square link
+ * (JEBI_PAY_URL, default https://square.link/u/0MepF8DO, merchant ML7Q3B3NJHHK3).
+ * An exact-amount checkout is created only when SQUARE_LOCATION_ID is that same
+ * JEBI location. The shared MTHC Square token is not used for JEBI purchases.
+ * Both purchases and claims count against stock, and cancelling an order returns it.
  */
 const router = Router();
 
@@ -156,7 +159,7 @@ async function handleOrder(req: any, res: any, kind: 'purchase' | 'claim') {
     // Purchase: a Square checkout page pre-filled with this exact item and total
     let payUrl = PAY_URL;
     let exactAmount = false;
-    if (squareEnabled()) {
+    if (jebiSquareCheckoutEnabled()) {
       try {
         const picks = [order.option, order.color, order.size && `Size ${order.size}`].filter(Boolean).join(', ');
         const title = `JEBI ${order.item}${picks ? ` — ${picks}` : ''} × ${order.qty}`;
@@ -165,7 +168,7 @@ async function handleOrder(req: any, res: any, kind: 'purchase' | 'claim') {
         payUrl = checkout.url;
         exactAmount = true;
       } catch (e) {
-        console.error('JEBI Square checkout failed — falling back to the static Square link', e);
+        console.error('JEBI Square checkout failed — falling back to the JEBI Square link', e);
       }
     }
     notify(exactAmount);
@@ -227,7 +230,7 @@ router.get('/inventory', async (req, res) => {
     const report = await stockReport();
     const orders = storeAvailable() ? await listOrders() : [];
     const codes = storeAvailable() ? await listCodes() : [];
-    res.json({ ...report, orders, codes, squareConnected: squareEnabled() });
+    res.json({ ...report, orders, codes, squareConnected: squareEnabled(), exactCheckout: jebiSquareCheckoutEnabled() });
   } catch (e) {
     console.error('JEBI inventory failed', e);
     res.status(500).json({ message: 'Could not load inventory.' });
