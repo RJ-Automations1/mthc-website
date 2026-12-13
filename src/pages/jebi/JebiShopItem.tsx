@@ -303,7 +303,7 @@ export default function JebiShopItem() {
         <CreditCard className="w-12 h-12 text-jebi mx-auto animate-pulse" aria-hidden="true" />
         <h1 className="mt-4 font-display uppercase text-4xl font-bold text-ink leading-none">Taking you to Square…</h1>
         <p className="mt-3 text-gray-600">
-          Your items are held. Complete your <strong>{money(redirecting)}</strong> payment on MTHC's secure Square checkout.
+          Your items are held. Complete your <strong>{money(redirecting)}</strong> payment on the JEBI Square page.
         </p>
       </div>,
     );
@@ -328,7 +328,7 @@ export default function JebiShopItem() {
           <>
             <p className="mt-6 font-display text-5xl font-bold text-jebi">{money(done.total)}</p>
             <p className="mt-2 text-sm text-gray-600">
-              Your items are held for you. Complete payment on MTHC's secure Square page — enter <strong>{money(done.total)}</strong> and
+              Your items are held for you. Complete payment on the JEBI Square page — enter <strong>{money(done.total)}</strong> and
               add order <strong>{done.ref}</strong> in the note.
             </p>
             <a href={done.payUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6 uppercase tracking-wider text-sm">
@@ -438,7 +438,7 @@ export default function JebiShopItem() {
                 </div>
                 {msg?.where === 'buy' && <p role="alert" className="text-sm text-red-600">{msg.text}</p>}
                 <p className="text-xs text-gray-500">
-                  You'll pay {money(unitPrice * qty)} on MTHC's secure Square checkout. Your purchase supports the Invitational and Morehouse Baseball.
+                  You'll pay {money(unitPrice * qty)} on the JEBI Square page. Your purchase supports the Invitational and Morehouse Baseball.
                 </p>
               </form>
 

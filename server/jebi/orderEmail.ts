@@ -67,7 +67,7 @@ export function buildOrderEmail(o: OrderEmailData) {
     ? `Free sponsor item (Tier ${o.tier} access code ${o.accessCode}) — no payment`
     : o.exactAmount
       ? `${money(o.total)} — buyer was sent to a Square checkout for this exact amount. Confirm it shows as paid on /shop/inventory before shipping.`
-      : `${money(o.total)} — buyer pays on the MTHC Square link and was asked to put ${o.ref} in the note. Confirm the payment in Square before shipping.`;
+      : `${money(o.total)} — buyer pays on the JEBI Square link and was asked to put ${o.ref} in the note. Confirm the payment in Square before shipping.`;
 
   const rows: [string, string][] = [
     ['Order #', o.ref],

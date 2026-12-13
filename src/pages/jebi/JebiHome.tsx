@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Ticket, HeartHandshake, ShoppingBag, Radio, BarChart3 } from 'lucide-react';
+import { ArrowRight, Store, Ticket, HeartHandshake, ShoppingBag, Radio, BarChart3 } from 'lucide-react';
 import { JEBI, GAMES, DAYS, TEAMS, SPONSORS } from './data';
 import { EventMeta, GameCard, HeroScrim, JebiSubNav, MaybeLink, PhotoGallery, SectionHeader, TeamBadge } from './components';
 import { PHOTOS } from '../../lib/photos';
@@ -34,8 +34,8 @@ export default function JebiHome() {
               <Link to={jebiPath('/schedule')} className="btn-ghost-light uppercase tracking-wider text-sm">
                 View Schedule
               </Link>
-              <Link to={jebiPath('/tickets')} className="btn-gold uppercase tracking-wider text-sm">
-                <Ticket className="w-4 h-4" /> Get Tickets
+              <Link to={jebiPath('/vendors')} className="btn-gold uppercase tracking-wider text-sm">
+                <Store className="w-4 h-4" /> Become a Vendor
               </Link>
               <Link to={jebiPath('/partnerships')} className="btn-ghost-light uppercase tracking-wider text-sm">
                 Become a Partner

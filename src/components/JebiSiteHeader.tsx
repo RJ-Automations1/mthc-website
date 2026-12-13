@@ -23,7 +23,9 @@ export default function JebiSiteHeader() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  const solid = scrolled || open;
+  // The blank vendor form has a light page behind a transparent header, so keep
+  // the bar solid there. Everywhere else the hero is dark and white type is fine.
+  const solid = scrolled || open || pathname.includes('/vendors/print');
 
   const MthcLink = ({ className }: { className: string }) => (
     <a href={MTHC_SITE_URL} className={className}>
@@ -66,14 +68,14 @@ export default function JebiSiteHeader() {
             </span>
           </Link>
 
-          <div className="hidden xl:flex items-center gap-0.5">
+          <div className="hidden min-[1440px]:flex items-center gap-0.5">
             {navLinks.map((item) => (
               <NavLink
                 key={item.href}
                 to={item.href}
                 end={item.href === '/'}
                 className={({ isActive }) =>
-                  `relative px-2.5 py-2 text-[13px] font-semibold uppercase tracking-wider transition-colors after:absolute after:left-2.5 after:right-2.5 after:-bottom-0.5 after:h-0.5 after:bg-gold after:origin-left after:transition-transform ${
+                  `relative px-2 py-2 text-[12px] font-semibold uppercase tracking-wider transition-colors after:absolute after:left-2 after:right-2 after:-bottom-0.5 after:h-0.5 after:bg-gold after:origin-left after:transition-transform ${
                     isActive ? 'text-white after:scale-x-100' : 'text-white/65 hover:text-white after:scale-x-0 hover:after:scale-x-100'
                   }`
                 }
@@ -87,7 +89,7 @@ export default function JebiSiteHeader() {
           </div>
 
           <button
-            className="xl:hidden text-white p-2 -mr-2"
+            className="min-[1440px]:hidden text-white p-2 -mr-2"
             onClick={() => setOpen(!open)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
@@ -97,7 +99,7 @@ export default function JebiSiteHeader() {
         </div>
 
         {open && (
-          <div className="xl:hidden pb-6 animate-fade-up max-h-[calc(100vh-5rem)] overflow-y-auto">
+          <div className="min-[1440px]:hidden pb-6 -mx-4 px-4 bg-ink min-h-[calc(100dvh-5rem)] animate-fade-up overflow-y-auto">
             <div className="flex flex-col border-t border-white/10 pt-4">
               {navLinks.map((item) => (
                 <NavLink

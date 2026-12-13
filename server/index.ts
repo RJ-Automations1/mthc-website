@@ -14,6 +14,7 @@ import boardRoutes from './routes/board';
 import historyRoutes from './routes/history';
 import jebiShopRoutes from './routes/jebiShop';
 import jebiSupportRoutes from './routes/jebiSupport';
+import jebiVendorRoutes from './routes/jebiVendors';
 import fundraiserRoutes from './routes/fundraiser';
 import { startFollowUpScheduler } from './fundraiser/outreach';
 
@@ -36,6 +37,7 @@ app.use('/api/board', boardRoutes);
 app.use('/api/history', historyRoutes);
 app.use('/api/jebi/shop', jebiShopRoutes);
 app.use('/api/jebi/support', jebiSupportRoutes);
+app.use('/api/jebi/vendors', jebiVendorRoutes);
 app.use('/api/fundraiser', fundraiserRoutes);
 
 // Health check

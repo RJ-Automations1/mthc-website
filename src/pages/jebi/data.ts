@@ -72,6 +72,7 @@ export const JEBI_NAV = [
   { name: 'Teams', href: jebiPath('/teams'), desc: 'Six participating programs' },
   { name: 'Schedule', href: jebiPath('/schedule'), desc: 'Nine games, live stats & streams' },
   { name: 'Tickets', href: jebiPath('/tickets'), desc: 'Passes & fan info' },
+  { name: 'Vendors', href: jebiPath('/vendors'), desc: 'Vendor registration' },
   { name: 'Partnerships', href: jebiPath('/partnerships'), desc: 'Sponsor or donate' },
   { name: 'Media', href: jebiPath('/media'), desc: 'News, credentials & press kit' },
   { name: 'Shop', href: jebiPath('/shop'), desc: 'Official event collection' },
