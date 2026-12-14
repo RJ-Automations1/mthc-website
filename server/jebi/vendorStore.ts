@@ -82,6 +82,17 @@ export async function saveVendor(v: VendorRegistration): Promise<number> {
   return rows[0].id as number;
 }
 
+export async function listVendors() {
+  await ensureTable();
+  const { rows } = await getPool()!.query(
+    `SELECT id, business_name, contact_name, email, phone, mailing_address, products, category,
+            days, day_count, fee_total, signature, signed_on, email_sent, email_error, created_at
+     FROM jebi_vendor_registrations
+     ORDER BY created_at DESC`,
+  );
+  return rows;
+}
+
 export async function markVendorEmail(id: number, sent: boolean, error: string | null) {
   await ensureTable();
   await getPool()!.query(`UPDATE jebi_vendor_registrations SET email_sent = $2, email_error = $3 WHERE id = $1`, [

@@ -39,7 +39,54 @@ export const VENDOR_CONTACTS = [
 ] as const;
 
 /** Where registration requests are emailed. Override with JEBI_VENDOR_EMAIL. */
-export const DEFAULT_VENDOR_EMAIL = 'sdavis@mthc1867.org';
+export const DEFAULT_VENDOR_EMAIL = 'Info@mthc1867.org';
+/** Copied on every registration email. Override with JEBI_VENDOR_CC (empty skips the copy). */
+export const DEFAULT_VENDOR_CC = 'sdavis@mthc1867.org';
+
+const splitEmails = (value: string) =>
+  value
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+/** To defaults to the general info address. sdavis is CC unless that address is already a To. */
+export function resolveVendorMailboxes(toSetting: string | undefined, ccSetting: string | undefined) {
+  const to = splitEmails(toSetting || DEFAULT_VENDOR_EMAIL);
+  const cc = splitEmails(ccSetting === undefined ? DEFAULT_VENDOR_CC : ccSetting).filter(
+    (address) => !to.some((t) => t.toLowerCase() === address.toLowerCase()),
+  );
+  return { to, cc };
+}
+
+/** JSON body for the FormSubmit relay. `_cc` is omitted when there is nobody to copy. */
+export function formSubmitBody(v: VendorRegistration, id: number | null, cc: string[]) {
+  const { subject, text } = buildVendorEmail(v, id);
+  const body: Record<string, string> = {
+    _subject: subject,
+    _template: 'table',
+    _captcha: 'false',
+    name: v.contactName,
+    email: v.email,
+    business: v.businessName,
+    phone: v.phone,
+    mailing_address: v.mailingAddress,
+    products: v.products,
+    category: categoryLabel(v.category),
+    vending_dates: v.days.map(dayLabel).join('; '),
+    days_selected: String(v.dayCount),
+    registration_fee: `$${v.total}`,
+    signature: v.signature,
+    date: v.signedOn,
+    message: text,
+  };
+  if (cc.length) body._cc = cc.join(',');
+  return body;
+}
+
+/** FormSubmit's AJAX API uses HTTP 200 for errors too. success is the string "true" or "false". */
+export function formSubmitAccepted(data: { success?: unknown } | null | undefined) {
+  return String(data?.success) === 'true';
+}
 
 const DAY_IDS = new Set<string>(VENDOR_DAYS.map((d) => d.id));
 const CATEGORY_IDS = new Set<string>(VENDOR_CATEGORIES.map((c) => c.id));

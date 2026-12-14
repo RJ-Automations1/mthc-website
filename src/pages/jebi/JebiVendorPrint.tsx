@@ -18,11 +18,11 @@ export default function JebiVendorPrint() {
   return (
     <article className="bg-cream">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-28 pb-8 print:pt-0 print:pb-0">
-        <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
-          <Link to={jebiPath('/vendors')} className="text-sm font-semibold text-jebi hover:underline">
-            ← Back to the online form
+        <div className="no-print mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <Link to={jebiPath('/vendors')} className="btn-gold uppercase tracking-wider text-sm">
+            Submit online
           </Link>
-          <button type="button" onClick={() => window.print()} className="btn-primary text-sm uppercase tracking-wider">
+          <button type="button" onClick={() => window.print()} className="btn-secondary text-sm uppercase tracking-wider">
             <Printer className="w-4 h-4" /> Print / Save as PDF
           </button>
         </div>
