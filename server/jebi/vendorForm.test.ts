@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { buildVendorEmail, parseVendorRegistration, vendorFee } from './vendorForm';
+import {
+  DEFAULT_VENDOR_CC,
+  DEFAULT_VENDOR_EMAIL,
+  buildVendorEmail,
+  formSubmitAccepted,
+  formSubmitBody,
+  parseVendorRegistration,
+  resolveVendorMailboxes,
+  vendorFee,
+} from './vendorForm';
 
 const valid = {
   businessName: 'Peachtree Grill',
@@ -64,6 +73,38 @@ describe('parseVendorRegistration', () => {
     if (!result.ok) return;
     assert.deepEqual(result.value.days, ['sat']);
     assert.equal(result.value.total, 100);
+  });
+});
+
+describe('vendor mailboxes', () => {
+  it('sends to Info@ and copies sdavis', () => {
+    assert.equal(DEFAULT_VENDOR_EMAIL, 'Info@mthc1867.org');
+    assert.equal(DEFAULT_VENDOR_CC, 'sdavis@mthc1867.org');
+    assert.deepEqual(resolveVendorMailboxes(undefined, undefined), {
+      to: ['Info@mthc1867.org'],
+      cc: ['sdavis@mthc1867.org'],
+    });
+  });
+
+  it('does not copy an address that is already a recipient', () => {
+    assert.deepEqual(resolveVendorMailboxes('sdavis@mthc1867.org', undefined), {
+      to: ['sdavis@mthc1867.org'],
+      cc: [],
+    });
+    assert.deepEqual(resolveVendorMailboxes(undefined, ''), { to: ['Info@mthc1867.org'], cc: [] });
+  });
+
+  it('builds a FormSubmit body and only treats the string true as accepted', () => {
+    const parsed = parseVendorRegistration(valid);
+    assert.equal(parsed.ok, true);
+    if (!parsed.ok) return;
+    const body = formSubmitBody(parsed.value, 7, ['sdavis@mthc1867.org']);
+    assert.equal(body.email, 'avery@example.com');
+    assert.equal(body._cc, 'sdavis@mthc1867.org');
+    assert.match(body._subject, /Peachtree Grill/);
+    assert.equal(formSubmitAccepted({ success: 'true' }), true);
+    assert.equal(formSubmitAccepted({ success: 'false' }), false);
+    assert.equal(formSubmitAccepted({ success: false }), false);
   });
 });
 

@@ -75,12 +75,12 @@ export default function JebiVendors() {
       <JebiHero
         eyebrow="Vendors"
         title="Become a Vendor"
-        subtitle={`Vendor space is $${VENDOR_FEE_PER_DAY} per day at ${JEBI.venue}. Proceeds benefit the Maroon Tiger Homerun Club.`}
+        subtitle={`Vendor space is $${VENDOR_FEE_PER_DAY} per day at ${JEBI.venue}. Fill in the form and press Submit. Proceeds benefit the Maroon Tiger Homerun Club.`}
         image={PHOTOS.jebiPartnersHero}
       >
-        <Link to={jebiPath('/vendors/print')} className="btn-ghost-light uppercase tracking-wider text-sm no-print">
-          <Printer className="w-4 h-4" /> Printable form
-        </Link>
+        <a href="#vendor-registration" className="btn-gold uppercase tracking-wider text-sm no-print">
+          <Store className="w-4 h-4" /> Submit the form
+        </a>
       </JebiHero>
 
       <section className="container-page">
@@ -91,7 +91,11 @@ export default function JebiVendors() {
           </h2>
           <p className="mt-3 text-gray-600">
             {JEBI.dates} · {JEBI.venue}, {JEBI.city}. Vendor space: ${VENDOR_FEE_PER_DAY} per day. No payment is collected
-            on this form. After the organizer confirms your space, payment instructions will follow.
+            on this form. After the organizer confirms your space, payment instructions will follow.{' '}
+            <Link to={jebiPath('/vendors/print')} className="font-semibold text-jebi underline no-print">
+              Print a blank form
+            </Link>{' '}
+            if you would rather fill it out on paper.
           </p>
         </div>
 
@@ -140,7 +144,7 @@ export default function JebiVendors() {
             </button>
           </div>
         ) : (
-          <form onSubmit={submit} className="mt-10 grid lg:grid-cols-12 gap-8 items-start">
+          <form id="vendor-registration" onSubmit={submit} className="mt-10 grid lg:grid-cols-12 gap-8 items-start scroll-mt-28">
             <div className="lg:col-span-8 card p-6 md:p-8 hover:translate-y-0 space-y-8">
               <fieldset className="space-y-4">
                 <legend className="font-display uppercase text-2xl font-bold text-ink">Vendor information</legend>
@@ -329,8 +333,8 @@ export default function JebiVendors() {
                   {error}
                 </p>
               )}
-              <button type="submit" disabled={sending} className="btn-primary w-full sm:w-auto uppercase tracking-wider text-sm disabled:opacity-60">
-                <Store className="w-4 h-4" aria-hidden="true" /> {sending ? 'Submitting…' : 'Submit registration request'}
+              <button type="submit" disabled={sending} className="btn-gold w-full uppercase tracking-wider text-base py-4 disabled:opacity-60">
+                <Store className="w-5 h-5" aria-hidden="true" /> {sending ? 'Submitting…' : 'Submit'}
               </button>
               <p className="text-xs text-gray-500">
                 Submitting this form does not reserve your space or collect payment. The organizer will confirm participation
@@ -361,8 +365,8 @@ export default function JebiVendors() {
                   ))}
                 </ul>
               </div>
-              <Link to={jebiPath('/vendors/print')} className="btn-secondary w-full uppercase tracking-wider text-sm no-print">
-                <Printer className="w-4 h-4" /> Download printable form
+              <Link to={jebiPath('/vendors/print')} className="inline-flex items-center gap-2 text-sm font-semibold text-jebi hover:underline no-print">
+                <Printer className="w-4 h-4" /> Print a blank form
               </Link>
             </aside>
           </form>
