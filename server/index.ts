@@ -16,6 +16,7 @@ import jebiShopRoutes from './routes/jebiShop';
 import jebiSupportRoutes from './routes/jebiSupport';
 import jebiVendorRoutes from './routes/jebiVendors';
 import fundraiserRoutes from './routes/fundraiser';
+import firstPitchRoutes from './routes/firstPitch';
 import { startFollowUpScheduler } from './fundraiser/outreach';
 
 const app = express();
@@ -39,6 +40,7 @@ app.use('/api/jebi/shop', jebiShopRoutes);
 app.use('/api/jebi/support', jebiSupportRoutes);
 app.use('/api/jebi/vendors', jebiVendorRoutes);
 app.use('/api/fundraiser', fundraiserRoutes);
+app.use('/api/first-pitch', firstPitchRoutes);
 
 // Health check
 app.get('/api/health', (_req, res) => {

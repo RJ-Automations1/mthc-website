@@ -36,6 +36,9 @@ import FundraiserAdmin from './pages/fundraiser/FundraiserAdmin';
 import FundraiserPlayers from './pages/fundraiser/FundraiserPlayers';
 import FundraiserStop from './pages/fundraiser/FundraiserStop';
 import FundraiserTexts from './pages/fundraiser/FundraiserTexts';
+import FirstPitchPage from './pages/firstPitch/FirstPitchPage';
+import FirstPitchConfirmation from './pages/firstPitch/FirstPitchConfirmation';
+import FirstPitchCheckin from './pages/firstPitch/FirstPitchCheckin';
 import { Privacy, Terms } from './pages/Legal';
 import { IS_JEBI_SITE, jebiPath } from './lib/siteMode';
 
@@ -101,6 +104,13 @@ function MthcSite() {
           <Route path="/donate" element={<Donate />} />
           <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/board" element={<BoardMembers />} />
+
+          {/* First Pitch Dinner Fundraiser: tickets, sponsorships, QR confirmation, check-in */}
+          <Route path="/first-pitch" element={<FirstPitchPage />} />
+          <Route path="/first-pitch/confirmation" element={<FirstPitchConfirmation />} />
+          <Route path="/first-pitch/ticket/:ref" element={<FirstPitchConfirmation />} />
+          <Route path="/first-pitch/checkin" element={<FirstPitchCheckin />} />
+          <Route path="/first-pitch/checkin/:ref" element={<FirstPitchCheckin />} />
 
           {/* Player fundraiser: invite links, private envelope mailboxes, admin */}
           <Route path="/fundraiser" element={<FundraiserJoin />} />

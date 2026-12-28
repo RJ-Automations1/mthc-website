@@ -26,6 +26,7 @@ const LINKS = [
   { name: 'About Us', href: '/about' },
   { name: 'History', href: '/history' },
   { name: 'Schedule', href: '/schedule' },
+  { name: 'First Pitch Dinner', href: '/first-pitch' },
   { name: 'Donate', href: '/donate' },
   { name: 'Leaderboard', href: '/leaderboard' },
   { name: 'Board Members', href: '/board' },
